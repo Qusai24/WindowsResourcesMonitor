@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WRM Telemetry">
+  <title>WRM // System Telemetry</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+            <div class="brand-meta">
+                <div class="title-row">
+                    <h1>WINDOWS RESOURCE MONITOR</h1>
+                    <span class="tag">TELEMETRY</span>
+                </div>
+                <div class="sub">
+                    <span class="host-label">NODE</span>
+                    <span id="hostname" class="mono">-</span>
+                    <span class="sep">/</span>
+                    <span id="connection" class="pill pill-off">Connecting&hellip;</span>
+                    <span class="sep">/</span>
+                    <span class="host-label">UPTIME</span>
+                    <span id="uptimeValue" class="mono">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="top-actions">
+
+            <button id="openSettings" class="btn btn-secondary" type="button" aria-label="Open settings">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Settings</span>
+            </button>
+
+
+            <button id="testAlert" class="btn" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span>Test Alert</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Primary Compute & Graphics Hero Cards -->
+        <section class="hero-grid" aria-label="Core Compute">
+            <article class="card hero-card">
+                <div class="card-head">
+                    <h2 id="cpuTitle">CPU UTILIZATION</h2>
+                    <span class="micro-tag" id="cpuSensorTag">SENSORS N/A</span>
+                </div>
+                <div class="hero-readout">
+                    <div class="value" id="cpuValue">-</div>
+                    <div class="sub-metrics">
+                        <span>TEMP <strong id="cpuTemp">-</strong></span>
+                        <span class="sep">/</span>
+                        <span>PKG <strong id="cpuPower">-</strong></span>
+                    </div>
+                </div>
+                <div class="bar"><div id="cpuBar"></div></div>
+            </article>
+
+            <article class="card hero-card">
+                <div class="card-head">
+                    <h2 id="gpuTitle">GPU UTILIZATION</h2>
+                    <span class="micro-tag" id="gpuSensorTag">SENSORS N/A</span>
+                </div>
+                <div class="hero-readout">
+                    <div class="value" id="gpuValue">-</div>
+                    <div class="sub-metrics">
+                        <span>TEMP <strong id="gpuTemp">-</strong></span>
+                        <span class="sep">/</span>
+                        <span>VRAM <strong id="gpuVram">-</strong></span>
+                    </div>
+                </div>
+                <div class="bar"><div id="gpuBar"></div></div>
+            </article>
+
+            <article class="card hero-card">
+                <div class="card-head">
+                    <h2>MEMORY UTILIZATION</h2>
+                    <span class="micro-tag">PHYSICAL RAM</span>
+                </div>
+                <div class="hero-readout">
+                    <div class="value" id="ramValue">-</div>
+                    <div class="sub-metrics">
+                        <span><strong id="availRam">-</strong> FREE</span>
+                        <span class="sep">/</span>
+                        <span><strong id="totalRam">-</strong> TOTAL</span>
+                    </div>
+                </div>
+                <div class="bar"><div id="ramBar"></div></div>
+            </article>
+        </section>
+
+        <!-- Secondary Status Strip -->
+        <section class="stat-grid" aria-label="Network & System Status">
+            <article class="card">
+                <h2>NETWORK THROUGHPUT</h2>
+                <div class="net-readout">
+                    <div><span class="dir down">&#9660;</span> <span class="value small" id="netDown">0.0</span> <span class="unit">Mbps</span></div>
+                    <div><span class="dir up">&#9650;</span> <span class="value small" id="netUp">0.0</span> <span class="unit">Mbps</span></div>
+                </div>
+                <div class="note mono" id="netTotals">RX 0 MB &middot; TX 0 MB</div>
+            </article>
+
+            <article class="card">
+                <h2>SERVICE HEALTH</h2>
+                <div class="value" id="statusValue">-</div>
+                <div class="note" id="statusDetail"></div>
+            </article>
+
+            <article class="card">
+                <h2>KERNEL DRIVERS</h2>
+                <div class="driver-split">
+                    <span class="value ok" id="runningCount">-</span>
+                    <span class="sep">/</span>
+                    <span class="value bad" id="stoppedCount">-</span>
+                </div>
+                <div class="note">Running vs Stopped</div>
+            </article>
+
+            <article class="card">
+                <h2>LAST TELEMETRY SYNC</h2>
+                <div class="value small mono" id="lastUpdate">-</div>
+                <div class="note mono" id="lastAgo"></div>
+            </article>
+        </section>
+
+        <!-- Live Charts -->
+        <section class="charts">
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>CPU LOAD %</h2>
+                    <span class="legend"><i class="dash-line"></i> Threshold</span>
+                </div>
+                <div class="chart-wrap"><canvas id="cpuChart"></canvas></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>GPU LOAD %</h2>
+                    <span class="legend"><i class="dash-line"></i> Threshold</span>
+                </div>
+                <div class="chart-wrap"><canvas id="gpuChart"></canvas></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>RAM LOAD %</h2>
+                    <span class="legend"><i class="dash-line"></i> Threshold</span>
+                </div>
+                <div class="chart-wrap"><canvas id="ramChart"></canvas></div>
+            </article>
+        </section>
+
+        <div id="chartNotice" class="notice" hidden>Chart.js could not be loaded (requires access to cdn.jsdelivr.net). Cards and tables still update live.</div>
+
+        <!-- Storage, Fans & Top Processes -->
+        <section class="mid-grid">
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>STORAGE VOLUMES &amp; COOLING</h2>
+                    <span class="micro-tag">FIXED DRIVES &amp; FANS</span>
+                </div>
+                <div id="diskList" class="disk-list"><div class="empty">Awaiting drive telemetry&hellip;</div></div>
+                <div id="fanList" class="fan-strip"></div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>TOP RESOURCE PROCESSES</h2>
+                    <span class="micro-tag">LIVE CPU &amp; WORKING SET</span>
+                </div>
+                <div class="proc-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>Process</th>
+                                <th>CPU %</th>
+                                <th>Memory</th>
+                            </tr>
+                        </thead>
+                        <tbody id="procBody"><tr><td colspan="4" class="empty">Sampling processes&hellip;</td></tr></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- Alert Feed -->
+        <section class="panel">
+            <div class="panel-head">
+                <h2>ALERT DISPATCH LOG</h2>
+                <span class="micro-tag">NTFY &middot; DISCORD &middot; SMTP</span>
+            </div>
+            <ul id="alertList" class="alerts"><li class="empty">No alerts recorded in current session.</li></ul>
+        </section>
+
+
+        <!-- Live Service Logs -->
+        <section class="panel">
+            <div class="table-head">
+                <div class="table-title">
+                    <h2>SERVICE RUNTIME LOGS</h2>
+                    <span class="micro-tag">LOGS\WRM-YYYY-MM-DD.LOG</span>
+                </div>
+                <div class="filters">
+                    <select id="logLevelFilter" aria-label="Filter logs by level">
+                        <option value="all">Level: All</option>
+                        <option value="Information">Level: Info</option>
+                        <option value="Warning">Level: Warning</option>
+                        <option value="Error">Level: Error</option>
+                    </select>
+                </div>
+            </div>
+            <div id="logBox" class="log-box" role="log" aria-live="polite">
+                <div class="empty">Awaiting service log stream&hellip;</div>
+            </div>
+        </section>
+
+
+        <!-- Driver Table -->
+        <section class="panel">
+            <div class="table-head">
+                <div class="table-title">
+                    <h2>KERNEL &amp; SYSTEM DRIVERS</h2>
+                    <span class="count mono" id="driverCount"></span>
+                </div>
+                <div class="filters">
+                    <input id="search" type="search" placeholder="Filter by driver name, path, mode&hellip;" aria-label="Search drivers">
+                    <select id="stateFilter" aria-label="Filter by state">
+                        <option value="all">State: All</option>
+                        <option value="running">State: Running</option>
+                        <option value="stopped">State: Stopped</option>
+                        <option value="other">State: Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table id="driverTable">
+                    <thead>
+                        <tr>
+                            <th data-sort="name">Name</th>
+                            <th data-sort="displayName">Display Name</th>
+                            <th data-sort="state">State</th>
+                            <th data-sort="startMode">Start Mode</th>
+                            <th data-sort="status">Status</th>
+                            <th data-sort="pathName">Binary Path</th>
+                        </tr>
+                    </thead>
+                    <tbody id="driverBody"><tr><td colspan="6" class="empty">Awaiting telemetry stream&hellip;</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <form id="settingsForm" class="modal-body">
+  <div id="settingsModal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">SYSTEM CONTROL</div>
+          <h2 id="settingsTitle">TELEMETRY &amp; ALERT CONFIGURATION</h2>
+          <div class="note">Syncs directly with <span class="mono">appsettings.json</span> &middot; Live hot-reload</div>
+        </div>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tabThresholds">Thresholds</button>
+        <button type="button" class="tab-btn" data-tab="tabPolling">Polling &amp; Cooldowns</button>
+        <button type="button" class="tab-btn" data-tab="tabChannels">Alert Channels</button>
+      </div>
+
+      <form id="settingsForm" class="modal-body">
+        <div id="tabThresholds" class="tab-pane active">
+          <div class="slider-grid">
+            <div class="slider-card">
+              <div class="slider-head"><span>CPU Utilization</span><output id="valCpuThreshold" class="gold-pill">90%</output></div>
+              <input type="range" id="cfgCpuThreshold" min="10" max="100" step="1" data-unit="%">
+            </div>
+            <div class="slider-card">
+              <div class="slider-head"><span>RAM Utilization</span><output id="valRamThreshold" class="gold-pill">90%</output></div>
+              <input type="range" id="cfgRamThreshold" min="10" max="100" step="1" data-unit="%">
+            </div>
+            <div class="slider-card">
+              <div class="slider-head"><span>GPU Utilization</span><output id="valGpuThreshold" class="gold-pill">95%</output></div>
+              <input type="range" id="cfgGpuThreshold" min="10" max="100" step="1" data-unit="%">
+            </div>
+            <div class="slider-card">
+              <div class="slider-head"><span>CPU Package Temp</span><output id="valCpuTemp" class="gold-pill">85&deg;C</output></div>
+              <input type="range" id="cfgCpuTemp" min="40" max="110" step="1" data-unit="&deg;C">
+            </div>
+            <div class="slider-card">
+              <div class="slider-head"><span>GPU Core Temp</span><output id="valGpuTemp" class="gold-pill">85&deg;C</output></div>
+              <input type="range" id="cfgGpuTemp" min="40" max="110" step="1" data-unit="&deg;C">
+            </div>
+            <div class="slider-card">
+              <div class="slider-head"><span>Disk Capacity</span><output id="valDiskThreshold" class="gold-pill">90%</output></div>
+              <input type="range" id="cfgDiskThreshold" min="50" max="99" step="1" data-unit="%">
+            </div>
+          </div>
+        </div>
+
+        <div id="tabPolling" class="tab-pane" hidden>
+          <div class="settings-section">
+            <h3>Sampling &amp; Buffer</h3>
+            <div class="slider-grid">
+              <div class="slider-card">
+                <div class="slider-head"><span>Metrics Interval</span><output id="valPollSec" class="gold-pill">1s</output></div>
+                <input type="range" id="cfgPollSec" min="1" max="30" step="1" data-unit="s">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>Driver Scan Interval</span><output id="valDriverPollSec" class="gold-pill">10s</output></div>
+                <input type="range" id="cfgDriverPollSec" min="5" max="120" step="5" data-unit="s">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>Chart History Points</span><output id="valHistorySize" class="gold-pill">120 pts</output></div>
+                <input type="range" id="cfgHistorySize" min="30" max="600" step="10" data-unit=" pts">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>Max Driver Alerts / Scan</span><output id="valMaxDrivers" class="gold-pill">5</output></div>
+                <input type="range" id="cfgMaxDrivers" min="1" max="25" step="1" data-unit="">
+              </div>
+            </div>
+
+            <label class="toggle-card">
+              <div>
+                <div class="toggle-title">LibreHardwareMonitor Sensors</div>
+                <div class="toggle-sub">Collect CPU/GPU temps, package wattage, VRAM &amp; fan RPMs</div>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="cfgEnableSensors">
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3>Alert Cooldowns</h3>
+            <div class="slider-grid">
+              <div class="slider-card">
+                <div class="slider-head"><span>CPU Cooldown</span><output id="valCpuCool" class="gold-pill">5m</output></div>
+                <input type="range" id="cfgCpuCool" min="0" max="3600" step="30" data-format="duration">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>RAM Cooldown</span><output id="valRamCool" class="gold-pill">5m</output></div>
+                <input type="range" id="cfgRamCool" min="0" max="3600" step="30" data-format="duration">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>GPU Cooldown</span><output id="valGpuCool" class="gold-pill">5m</output></div>
+                <input type="range" id="cfgGpuCool" min="0" max="3600" step="30" data-format="duration">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>Temperature Cooldown</span><output id="valTempCool" class="gold-pill">5m</output></div>
+                <input type="range" id="cfgTempCool" min="0" max="3600" step="30" data-format="duration">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>Disk Cooldown</span><output id="valDiskCool" class="gold-pill">60m</output></div>
+                <input type="range" id="cfgDiskCool" min="0" max="14400" step="300" data-format="duration">
+              </div>
+              <div class="slider-card">
+                <div class="slider-head"><span>Driver Cooldown</span><output id="valDriverCool" class="gold-pill">5m</output></div>
+                <input type="range" id="cfgDriverCool" min="0" max="3600" step="30" data-format="duration">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tabChannels" class="tab-pane" hidden>
+          <div class="channel-card" id="cardNtfy">
+            <div class="channel-head">
+              <div>
+                <div class="toggle-title">ntfy Push Notifications</div>
+                <div class="toggle-sub">Instant mobile push alerts to your Android device</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="ntfyEnabled" data-channel="cardNtfy">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="channel-fields">
+              <label>Server URL<input type="url" id="ntfyServerUrl" placeholder="https://ntfy.sh"></label>
+              <label>Topic<input type="text" id="ntfyTopic" placeholder="my-pc-alerts"></label>
+              <label class="full-span">Access Token (optional)<input type="password" id="ntfyToken" placeholder="tk_..."></label>
+            </div>
+          </div>
+
+          <div class="channel-card" id="cardDiscord">
+            <div class="channel-head">
+              <div>
+                <div class="toggle-title">Discord Webhook</div>
+                <div class="toggle-sub">Rich telemetry embeds sent to a private Discord channel</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="discordEnabled" data-channel="cardDiscord">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="channel-fields">
+              <label class="full-span">Webhook URL<input type="url" id="discordWebhook" placeholder="https://discord.com/api/webhooks/..."></label>
+              <label class="full-span">Bot Display Name (optional)<input type="text" id="discordUsername" placeholder="WRM Telemetry"></label>
+            </div>
+          </div>
+
+          <div class="channel-card" id="cardEmail">
+            <div class="channel-head">
+              <div>
+                <div class="toggle-title">SMTP Email Alerts</div>
+                <div class="toggle-sub">Formatted HTML incident reports via SMTP</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="emailEnabled" data-channel="cardEmail">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+            <div class="channel-fields">
+              <label>SMTP Host<input type="text" id="emailHost" placeholder="smtp.gmail.com"></label>
+              <label>SMTP Port<input type="number" id="emailPort" placeholder="587"></label>
+              <label>Username<input type="text" id="emailUser" placeholder="you@gmail.com"></label>
+              <label>App Password<input type="password" id="emailPass" placeholder="••••••••••••"></label>
+              <label>From Address<input type="email" id="emailFrom" placeholder="you@gmail.com"></label>
+              <label>To Address<input type="email" id="emailTo" placeholder="you@gmail.com"></label>
+              <label class="check-row full-span">
+                <input type="checkbox" id="emailSsl">
+                <span>Use SSL / STARTTLS encryption</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" id="cancelSettings" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="saveSettings" class="btn btn-gold">Save &amp; Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+        
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="app.js?v=4"></script>
+</body>
+</html>
+
+

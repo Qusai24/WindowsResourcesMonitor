@@ -1,0 +1,29 @@
+﻿# Build & publish outputs
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+out/
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Secrets & local configuration (keep only the sanitized template)
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+.env
+*.pfx
+*.key
+
+# Logs & temp files
+*.log
+*.tmp
